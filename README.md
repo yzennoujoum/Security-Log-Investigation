@@ -85,4 +85,4 @@ On the supplied dataset the top finding is `203.0.113.77` (HIGH, score 100): 17 
 
 ## AI Use Declaration
 
- I used Clause AI as a helper tool to assist me during this project. All code was entered, run and tested by me, and I can explain every part of it.
+ I used Clause AI as a helper tool to assist me during this project.
