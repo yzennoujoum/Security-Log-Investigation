@@ -1,0 +1,226 @@
+{
+  "firewall": {
+    "valid_events": 896,
+    "allowed": 523,
+    "blocked": 373,
+    "unique_sources": 205,
+    "top_blocked_sources": [
+      [
+        "203.0.113.55",
+        78
+      ],
+      [
+        "203.0.113.77",
+        23
+      ],
+      [
+        "198.51.100.77",
+        22
+      ],
+      [
+        "203.0.113.90",
+        20
+      ],
+      [
+        "192.168.1.34",
+        5
+      ]
+    ],
+    "top_ports": [
+      [
+        443,
+        105
+      ],
+      [
+        8080,
+        100
+      ],
+      [
+        80,
+        94
+      ],
+      [
+        993,
+        90
+      ],
+      [
+        123,
+        87
+      ]
+    ],
+    "top_blocked_ports": [
+      [
+        22,
+        82
+      ],
+      [
+        443,
+        39
+      ],
+      [
+        8080,
+        35
+      ],
+      [
+        80,
+        33
+      ],
+      [
+        53,
+        31
+      ]
+    ]
+  },
+  "authentication": {
+    "valid_events": 517,
+    "login_success": 314,
+    "login_failed": 165,
+    "account_locked": 5,
+    "logout": 33,
+    "locked_users": [
+      "admin"
+    ],
+    "top_failed_sources": [
+      [
+        "198.51.100.23",
+        46
+      ],
+      [
+        "203.0.113.55",
+        20
+      ],
+      [
+        "203.0.113.77",
+        17
+      ],
+      [
+        "192.168.1.20",
+        4
+      ],
+      [
+        "192.168.1.30",
+        3
+      ]
+    ],
+    "top_targeted_users": [
+      [
+        "admin",
+        53
+      ],
+      [
+        "svc_backup",
+        28
+      ],
+      [
+        "root",
+        15
+      ],
+      [
+        "bob",
+        14
+      ],
+      [
+        "carol",
+        14
+      ]
+    ]
+  },
+  "findings": [
+    {
+      "ip": "203.0.113.77",
+      "score": 100,
+      "level": "HIGH",
+      "reasons": [
+        "successful login as admin after many failures (possible compromise)",
+        "17 failed logins (brute-force pattern)",
+        "23 blocked firewall events",
+        "listed in suspicious_ips.txt"
+      ]
+    },
+    {
+      "ip": "198.51.100.23",
+      "score": 70,
+      "level": "HIGH",
+      "reasons": [
+        "46 failed logins (brute-force pattern)",
+        "4 different usernames tried",
+        "caused 5 account lockout(s)",
+        "listed in suspicious_ips.txt"
+      ]
+    },
+    {
+      "ip": "203.0.113.55",
+      "score": 60,
+      "level": "HIGH",
+      "reasons": [
+        "20 failed logins (brute-force pattern)",
+        "78 blocked firewall events",
+        "listed in suspicious_ips.txt"
+      ]
+    },
+    {
+      "ip": "203.0.113.90",
+      "score": 50,
+      "level": "MEDIUM",
+      "reasons": [
+        "20 blocked firewall events",
+        "20 different ports blocked (scan pattern)",
+        "listed in suspicious_ips.txt"
+      ]
+    },
+    {
+      "ip": "198.51.100.77",
+      "score": 35,
+      "level": "MEDIUM",
+      "reasons": [
+        "22 blocked firewall events",
+        "listed in suspicious_ips.txt"
+      ]
+    },
+    {
+      "ip": "198.51.100.18",
+      "score": 20,
+      "level": "LOW",
+      "reasons": [
+        "listed in suspicious_ips.txt"
+      ]
+    }
+  ],
+  "skipped_lines": [
+    [
+      623,
+      "unexpected event type UNKNOWN",
+      "2026-10-15 12:00:00 UNKNOWN src=192.168.1.14 dst=10.0.0.9 proto=TCP port=9999 bytes=123"
+    ],
+    [
+      754,
+      "invalid literal for int() with base 10: 'notaport'",
+      "2026-10-16 08:00:00 ALLOWED src=192.168.1.12 dst=10.0.0.8 proto=TCP port=notaport bytes=250"
+    ],
+    [
+      898,
+      "expected key=value but got missing",
+      "MALFORMED LINE - missing timestamp and fields"
+    ],
+    [
+      900,
+      "not enough fields",
+      ""
+    ],
+    [
+      432,
+      "unexpected event type UNKNOWN",
+      "2026-10-16 11:30:00 UNKNOWN user=bob src=192.168.1.22 host=app01 method=password"
+    ],
+    [
+      518,
+      "not enough fields",
+      "MALFORMED AUTH LINE"
+    ],
+    [
+      520,
+      "not enough fields",
+      ""
+    ]
+  ]
+}

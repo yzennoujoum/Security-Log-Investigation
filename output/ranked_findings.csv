@@ -1,0 +1,7 @@
+ip,level,score,reasons
+203.0.113.77,HIGH,100,successful login as admin after many failures (possible compromise); 17 failed logins (brute-force pattern); 23 blocked firewall events; listed in suspicious_ips.txt
+198.51.100.23,HIGH,70,46 failed logins (brute-force pattern); 4 different usernames tried; caused 5 account lockout(s); listed in suspicious_ips.txt
+203.0.113.55,HIGH,60,20 failed logins (brute-force pattern); 78 blocked firewall events; listed in suspicious_ips.txt
+203.0.113.90,MEDIUM,50,20 blocked firewall events; 20 different ports blocked (scan pattern); listed in suspicious_ips.txt
+198.51.100.77,MEDIUM,35,22 blocked firewall events; listed in suspicious_ips.txt
+198.51.100.18,LOW,20,listed in suspicious_ips.txt
